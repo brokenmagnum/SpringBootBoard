@@ -16,6 +16,7 @@ import lombok.Setter;
 import com.board.user.SiteUser;
 import java.util.Set;
 
+/** 질문에 연결된 답변의 원문, 작성자, 작성·수정 시각을 보관합니다. */
 @Getter
 @Setter
 @Entity
@@ -29,6 +30,7 @@ public class Answer {
 
     private LocalDateTime createDate; 
 
+    // 질문을 참조하는 외래 키는 답변 쪽에서 관리합니다.
     @ManyToOne 
     private Question question;  
 
@@ -37,6 +39,7 @@ public class Answer {
 
     private LocalDateTime modifyDate;
 
+    // 한 답변에 여러 사용자가 추천할 수 있고 각 사용자도 여러 답변을 추천할 수 있습니다.
     @ManyToMany
     Set<SiteUser> voter;
 }

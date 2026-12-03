@@ -35,21 +35,16 @@
                     추천
                     <span class="badge rounded-pill bg-success" th:text="${#lists.size(question.voter)}"></span>
                 </a>
-                <!-- <a th:href="@{|/question/modify/${question.id}|}" class="btn btn-sm btn-outline-secondary"
+                <a th:href="@{|/question/modify/${question.id}|}" class="btn btn-sm btn-outline-secondary"
                     sec:authorize="isAuthenticated()"
-                    th:if="${question.author != null and #authentication.getPrincipal().getUsername() == question.author.username}"
-                    th:text="수정"></a> -->
+                    th:if="${question.author != null and #authentication.name == question.author.username}"
+                    th:text="수정"></a>
                 <form th:action="@{/question/delete/{id}(id=${question.id})}" method="post" class="d-inline"
                     sec:authorize="isAuthenticated()"
                     th:if="${question.author != null and #authentication.name == question.author.username}"
                     onsubmit="return confirm('정말로 삭제하시겠습니까?');">
                     <button type="submit" class="btn btn-sm btn-outline-secondary">삭제</button>
                 </form>
-
-                <a href="javascript:void(0);" th:data-uri="@{|/question/delete/${question.id}|}"
-                    class="delete btn btn-sm btn-outline-secondary" sec:authorize="isAuthenticated()"
-                    th:if="${question.author != null and #authentication.getPrincipal().getUsername() == question.author.username}"
-                    th:text="삭제"></a>
             </div>
         </div>
     </div>

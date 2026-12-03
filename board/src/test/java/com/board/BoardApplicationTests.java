@@ -1,17 +1,16 @@
 package com.board;
 
-import java.time.LocalDateTime;
-
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import com.board.question.Question;
-import com.board.question.QuestionRepository;
 import com.board.question.QuestionService;
 
-
-@SpringBootTest
+/**
+ * 실제 Spring 컨텍스트에서 질문 서비스와 JPA 저장소를 함께 실행하는 통합 테스트입니다.
+ * 반복 등록으로 생성되는 데이터는 이 테스트의 메모리 DB에 저장합니다.
+ */
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:board-test")
 class BoardApplicationTests {
 
     @Autowired
@@ -26,4 +25,3 @@ class BoardApplicationTests {
         }
     }
 }
-

@@ -9,6 +9,7 @@ import com.board.DataNotFoundException;
 
 import lombok.RequiredArgsConstructor;
 
+/** 회원 등록과 게시글 작성자 등으로 사용할 사용자 엔티티 조회를 담당합니다. */
 @RequiredArgsConstructor
 @Service
 public class UserService {
@@ -20,6 +21,7 @@ public class UserService {
         SiteUser user = new SiteUser();
         user.setUsername(username);
         user.setEmail(email);
+        // 인증에 사용하는 PasswordEncoder를 주입받아 회원가입과 로그인에서 동일한 비밀번호 형식을 사용합니다.
         user.setPassword(passwordEncoder.encode(password));
         this.userRepository.save(user);
         return user;

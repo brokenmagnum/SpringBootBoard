@@ -11,6 +11,10 @@ import org.springframework.dao.DataIntegrityViolationException;
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * 회원가입 폼을 처리하고 로그인 화면을 제공합니다.
+ * 로그인 요청의 인증 처리는 보안 필터가 담당합니다.
+ */
 @RequiredArgsConstructor
 @Controller
 @RequestMapping("/user")
@@ -25,6 +29,7 @@ public class UserController {
 
     @PostMapping("/signup")
     public String signup(@Valid UserCreateForm userCreateForm, BindingResult bindingResult) {
+        // 필수 항목 누락을 먼저 처리해 두 비밀번호가 모두 입력된 경우에만 서로 비교합니다.
         if (bindingResult.hasErrors()) {
             return "signup_form";
         }
@@ -40,6 +45,7 @@ public class UserController {
                     userCreateForm.getEmail(), userCreateForm.getPassword1());
         } catch (DataIntegrityViolationException e) {
             e.printStackTrace();
+            // 사용자명이나 이메일의 고유 제약에 걸리면 특정 입력 칸에 한정하지 않고 폼 전체 오류로 안내합니다.
             bindingResult.reject("signupFailed", "이미 등록된 사용자입니다.");
             return "signup_form";
         } catch (Exception e) {

@@ -3,6 +3,7 @@ package com.board;
 import lombok.Getter;
 import lombok.Setter;
 
+/** Lombok이 생성한 setter로 필드를 변경하고 getter로 읽는 예제입니다. */
 @Getter
 @Setter
 public class HelloLombok {

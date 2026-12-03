@@ -7,6 +7,10 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * 회원가입 요청을 바인딩하는 폼입니다.
+ * 개별 필드의 필수 여부와 형식은 Bean Validation이 검사하고, 두 비밀번호가 같은지는 컨트롤러에서 확인합니다.
+ */
 @Getter
 @Setter
 public class UserCreateForm {
